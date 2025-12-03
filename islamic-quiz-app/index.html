@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAZ Islamic Quiz - Login & Signup</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="context">
+      <div class="main-container"></div>
+    </div>
+
+    <div class="area">
+      <ul class="circles">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ul>
+    </div>
+    <div class="main-container">
+      <div class="logo-container">
+        <div class="saz-logo">SAZ</div>
+        <p class="app-subtitle">Islamic Knowledge Quiz</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="button-box">
+          <div id="btn"></div>
+          <button type="button" class="toggle-btn" onclick="login()">
+            Log In
+          </button>
+          <button type="button" class="toggle-btn" onclick="signup()">
+            Sign Up
+          </button>
+        </div>
+
+        <div id="login" class="input-group">
+          <div class="input-field">
+            <i class="fas fa-user"></i>
+            <input type="text" id="loginUser" placeholder="Username" required />
+          </div>
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input type="password" placeholder="Password" required />
+          </div>
+          <button
+            type="button"
+            class="submit-btn"
+            onclick="goToGreeting('login')"
+          >
+            Login
+          </button>
+        </div>
+
+        <div id="signup" class="input-group">
+          <div class="input-field">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              id="signupUser"
+              placeholder="Choose Username"
+              required
+            />
+          </div>
+          <div class="input-field">
+            <i class="fas fa-envelope"></i>
+            <input type="email" placeholder="Email Id" required />
+          </div>
+          <div class="input-field">
+            <i class="fas fa-lock"></i>
+            <input type="password" placeholder="Create Password" required />
+          </div>
+          <button
+            type="button"
+            class="submit-btn"
+            onclick="goToGreeting('signup')"
+          >
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Toggle Logic (Purana)
+      var x = document.getElementById('login');
+      var y = document.getElementById('signup');
+      var z = document.getElementById('btn');
+
+      function signup() {
+        x.style.left = '-400px';
+        y.style.left = '50px';
+        z.style.left = '110px';
+      }
+
+      function login() {
+        x.style.left = '50px';
+        y.style.left = '450px';
+        z.style.left = '0';
+      }
+
+      // --- NEW SIMPLE LOGIC (No Error Possible) ---
+      function goToGreeting(type) {
+        let username = '';
+      
+        // Check karein user login kar raha hai ya signup
+        if (type === 'login') {
+          username = document.getElementById('loginUser').value;
+        } else {
+          username = document.getElementById('signupUser').value;
+        }
+
+        // Agar user ne naam nahi likha to default naam rakh do
+        if (!username) {
+          username = 'Momin';
+        }
+        
+
+        // Naam save karein
+        localStorage.setItem('quizUser', username);
+
+        // Seedha Greeting page par jump karein
+        window.location.href = 'greeting.html';
+      }
+    </script>
+  </body>
+</html>

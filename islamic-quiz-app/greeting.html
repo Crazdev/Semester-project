@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Category - Islamic Quiz</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="area">
+      <ul class="circles">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ul>
+    </div>
+
+    <div class="main-container greeting-container">
+      <div class="header-section">
+        <div class="saz-logo-small">SAZ</div>
+        <h3>Assalam-o-Alaikum,</h3>
+        <h1 id="displayName">User</h1>
+        <p>Please select a category to start:</p>
+      </div>
+
+      <div class="category-grid">
+        <div class="cat-card" onclick="selectCategory('pillars', this)">
+          <div class="icon-box"><i class="fas fa-kaaba"></i></div>
+          <span>Pillars of Islam</span>
+        </div>
+
+        <div class="cat-card" onclick="selectCategory('prophets', this)">
+          <div class="icon-box"><i class="fas fa-scroll"></i></div>
+          <span>Qasas-ul-Anbiya</span>
+        </div>
+
+        <div class="cat-card" onclick="selectCategory('seerah', this)">
+          <div class="icon-box"><i class="fas fa-mosque"></i></div>
+          <span>Seerah (Life of Prophet)</span>
+        </div>
+
+        <div class="cat-card" onclick="selectCategory('sahaba', this)">
+          <div class="icon-box"><i class="fas fa-users"></i></div>
+          <span>Companions (Sahaba)</span>
+        </div>
+      </div>
+
+      <div style="height: 120px"></div>
+
+      <div class="start-btn-container">
+        <button onclick="startQuiz()" class="big-start-btn">
+          START
+          <div class="btn-glow"></div>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // 1. Load User Name on Page Load
+      window.onload = function () {
+        const name = localStorage.getItem('quizUser');
+        if (name) {
+          document.getElementById('displayName').innerText = name;
+        }
+      };
+
+      // 2. Category Selection Logic
+      let selectedCat = '';
+
+      function selectCategory(catName, element) {
+        selectedCat = catName;
+
+        // Remove 'active' class from all cards (Reset)
+        let cards = document.querySelectorAll('.cat-card');
+        cards.forEach((card) => card.classList.remove('active'));
+
+        // Add 'active' class to clicked card (Highlight)
+        element.classList.add('active');
+      }
+
+      // 3. Start Button Logic
+      function startQuiz() {
+        if (selectedCat === '') {
+          // If no category selected, show warning
+          alert('Please select a category first!');
+          return;
+        }
+
+        // Save selection to use on next page
+        localStorage.setItem('selectedCategory', selectedCat);
+
+        // Redirect to Quiz Page
+        window.location.href = 'quiz.html';
+      }
+    </script>
+  </body>
+</html>

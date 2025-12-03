@@ -1,0 +1,436 @@
+/* General Settings */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(rgba(21, 128, 61, 0.1), rgba(21, 128, 61, 0.1));
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 380px; /* Card size */
+  text-align: center;
+}
+
+/* --- SAZ LOGO --- */
+.logo-container {
+  margin-bottom: 20px;
+}
+
+.saz-logo {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #15803d; /* Islamic Green */
+  border: 3px solid #15803d;
+  display: inline-block;
+  padding: 5px 25px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.app-subtitle {
+  margin-top: 10px;
+  color: #166534;
+  font-weight: 600;
+}
+
+/* --- AUTH CARD (Form Container) --- */
+.auth-card {
+  width: 380px;
+  height: 480px; /* Fixed height for sliding */
+  position: relative;
+  background: white;
+  padding: 5px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px 0px rgba(0, 0, 0, 0.1);
+  overflow: hidden; /* Zaroori hai sliding ke liye */
+}
+
+/* --- TOGGLE BUTTONS --- */
+.button-box {
+  width: 220px;
+  margin: 35px auto;
+  position: relative;
+  box-shadow: 0 0 20px 9px #ff61241f;
+  border-radius: 30px;
+  background: #f3f4f6; /* Light gray pill */
+}
+
+.toggle-btn {
+  padding: 10px 30px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  outline: none;
+  position: relative;
+  color: #333;
+  font-weight: bold;
+  transition: 0.5s;
+}
+
+#btn {
+  top: 0;
+  left: 0;
+  position: absolute;
+  width: 110px;
+  height: 100%;
+  background: linear-gradient(to right, #15803d, #16a34a); /* Green slider */
+  border-radius: 30px;
+  transition: 0.5s;
+}
+
+/* --- INPUT FORMS --- */
+.input-group {
+  top: 150px;
+  position: absolute;
+  width: 280px;
+  transition: 0.5s;
+}
+
+/* Positioning forms */
+#login {
+  left: 50px;
+}
+
+#signup {
+  left: 450px; /* Initially hidden to the right */
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px 0;
+  margin: 5px 0;
+  border-bottom: 1px solid #999;
+  display: flex;
+  align-items: center;
+}
+
+.input-field i {
+  margin-right: 10px;
+  color: #15803d;
+}
+
+.input-field input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 85%;
+  padding: 10px 30px;
+  cursor: pointer;
+  display: block;
+  margin: 30px auto;
+  background: linear-gradient(to right, #15803d, #16a34a);
+  border: 0;
+  outline: none;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
+}
+/* --- BACKGROUND ANIMATION --- */
+
+/* Page Setup update */
+body {
+  /* Purani body settings ke sath yeh add karein agar nahi hai */
+  background: #4e54c8;
+  background: -webkit-linear-gradient(to left, #8f94fb, #4e54c8);
+  width: 100%;
+  height: 100vh;
+  overflow: hidden; /* Scrollbar chupane ke liye */
+  position: relative;
+}
+
+/* Background Area */
+.area {
+  background: #f0fdf4; /* Wahi light green jo pehle tha */
+  background: -webkit-linear-gradient(to left, #dcfce7, #f0fdf4);
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1; /* Form ke peeche bhejne ke liye */
+}
+
+.circles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.circles li {
+  position: absolute;
+  display: block;
+  list-style: none;
+  width: 20px;
+  height: 20px;
+  background: rgba(21, 128, 61, 0.2); /* Aapka Green Color (Transparent) */
+  animation: animate 25s linear infinite;
+  bottom: -150px;
+}
+
+/* Har square ka size aur speed alag alag */
+.circles li:nth-child(1) {
+  left: 25%;
+  width: 80px;
+  height: 80px;
+  animation-delay: 0s;
+}
+
+.circles li:nth-child(2) {
+  left: 10%;
+  width: 20px;
+  height: 20px;
+  animation-delay: 2s;
+  animation-duration: 12s;
+}
+
+.circles li:nth-child(3) {
+  left: 70%;
+  width: 20px;
+  height: 20px;
+  animation-delay: 4s;
+}
+
+.circles li:nth-child(4) {
+  left: 40%;
+  width: 60px;
+  height: 60px;
+  animation-delay: 0s;
+  animation-duration: 18s;
+}
+
+.circles li:nth-child(5) {
+  left: 65%;
+  width: 20px;
+  height: 20px;
+  animation-delay: 0s;
+}
+
+.circles li:nth-child(6) {
+  left: 75%;
+  width: 110px;
+  height: 110px;
+  animation-delay: 3s;
+}
+
+.circles li:nth-child(7) {
+  left: 35%;
+  width: 150px;
+  height: 150px;
+  animation-delay: 7s;
+}
+
+.circles li:nth-child(8) {
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  animation-delay: 15s;
+  animation-duration: 45s;
+}
+
+.circles li:nth-child(9) {
+  left: 20%;
+  width: 15px;
+  height: 15px;
+  animation-delay: 2s;
+  animation-duration: 35s;
+}
+
+.circles li:nth-child(10) {
+  left: 85%;
+  width: 150px;
+  height: 150px;
+  animation-delay: 0s;
+  animation-duration: 11s;
+}
+
+/* Animation Keyframes (Movement Logic) */
+@keyframes animate {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+    border-radius: 0;
+  }
+
+  100% {
+    transform: translateY(-1000px) rotate(720deg);
+    opacity: 0;
+    border-radius: 50%;
+  }
+}
+/* --- GREETING PAGE SPECIFIC STYLES --- */
+
+/* Page Layout */
+.greeting-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding-top: 20px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Header Text */
+.header-section {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.saz-logo-small {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #15803d;
+  border: 2px solid #15803d;
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 5px;
+  background: white;
+  margin-bottom: 15px;
+}
+
+.header-section h1 {
+  color: #15803d; /* Green Name */
+  font-size: 2.2rem;
+  margin: 5px 0;
+  text-transform: capitalize;
+}
+
+/* --- CATEGORIES GRID --- */
+.category-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 Columns setup */
+  gap: 15px;
+  padding: 0 10px;
+}
+
+/* Card Design */
+.cat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent; /* Hidden border initially */
+}
+
+/* Hover Effect */
+.cat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Selected State (Green Border & Background) */
+.cat-card.active {
+  border-color: #15803d;
+  background-color: #f0fdf4;
+  transform: scale(1.02);
+}
+
+.cat-card .icon-box {
+  font-size: 2rem;
+  color: #15803d;
+  margin-bottom: 10px;
+}
+
+.cat-card span {
+  font-weight: 600;
+  color: #444;
+  font-size: 0.95rem;
+  display: block;
+}
+
+/* --- BIG ATTRACTIVE START BUTTON --- */
+.start-btn-container {
+  position: fixed;
+  bottom: 40px; /* Thora upar */
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.big-start-btn {
+  pointer-events: auto;
+  width: 100px; /* Button ka size bara */
+  height: 100px;
+  border-radius: 50%; /* Circle shape */
+  border: none;
+  background: linear-gradient(135deg, #15803d, #22c55e); /* Green Gradient */
+  color: white;
+  font-weight: 900;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(21, 128, 61, 0.6); /* Deep Green Shadow */
+  position: relative;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: floatButton 3s ease-in-out infinite; /* Hawa mein tairta hua */
+  transition: transform 0.2s;
+}
+
+/* Pulse Effect (Waves peeche se niklengi) */
+.big-start-btn::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border-radius: 50%;
+  border: 2px solid #4ade80;
+  opacity: 0;
+  animation: pulseRing 2s infinite;
+}
+
+.big-start-btn:active {
+  transform: scale(0.9); /* Click karne par chota hoga */
+}
+
+/* Animations */
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes floatButton {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
